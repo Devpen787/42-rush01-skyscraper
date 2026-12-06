@@ -34,3 +34,24 @@ int	ft_count_visible(char first, char second, char third, char fourth)
 	}
 	return (count);
 }
+
+int	ft_count_visible_2(char first, char second)
+{
+	int	count;
+
+	count = 1;
+	if (second > first)
+		count = count + 1;
+	return (count);
+}
+
+int	ft_match_clue(char first, char second, char clue)
+{
+	int	visibility;
+
+	visibility = ft_count_visible_2(first, second);
+	if (visibility == clue - '0')
+		return (1);
+	else
+		return (0);
+}
