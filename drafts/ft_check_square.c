@@ -21,11 +21,13 @@ int	ft_square_generator(char *square, int pos)
 {
 	char	height;
 
+	if (pos == 16)
+		return(1);
 	height = '1';
 	while (height <= '4')
 	{
 		square[pos] = height;
-		if (ft_check_square(square, pos) == 1)
+		if (ft_check_square(square, pos) == 1 && ft_square_generator(square, pos + 1) == 1)
 			return (1);
 		height++;
 	}
