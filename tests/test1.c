@@ -12,14 +12,14 @@
 
 #include <unistd.h>
 
-int ft_valid_digit(char digit);
+int ft_valid_digit_2(char digit);
 
 int main(void)
 
 {
 	int result;
 	
-	result=ft_valid_digit('3');
+	result=ft_valid_digit_2('3');
 	
 	if(result == 1)
 	{

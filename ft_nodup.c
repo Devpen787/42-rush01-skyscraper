@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+/* Checks that two digits differ; returns 1 if different, 0 otherwise. */
 int	ft_nodup(char first, char second)
 {
 	if (first != second)
