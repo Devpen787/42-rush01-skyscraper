@@ -1,25 +1,33 @@
+#include <stdio.h>
 
-int	ft_check_square(char *square)
+int	ft_check_square(char *square, int pos)
 {
 	int	i;
-	int	j;
 
 	i = 0;
-	while (i < 16)
+	while (i < pos)
 	{
-		if (square[i] < '1' || square[i] > '4')
-			return (0);
-		j = i + 1;
-		while (j < 16)
+		if (i / 4 == pos / 4 || i % 4 == pos % 4)
 		{
-			if (i / 4 == j / 4 || i % 4 == j % 4)
-			{
-				if (square[i] == square[j])
-					return (0);
-			}
-			j++;
+			if (square[i] == square[pos])
+				return (0);
 		}
 		i++;
 	}
 	return (1);
+}
+
+int	ft_square_generator(char *square, int pos)
+{
+	char	height;
+
+	height = '1';
+	while (height <= '4')
+	{
+		square[pos] = height;
+		if (ft_check_square(square, pos) == 1)
+			return (1);
+		height++;
+	}
+	return (0);
 }
